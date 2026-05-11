@@ -8,7 +8,7 @@ from .forms import CaseForm
 from .models import Case, ActivityLog
 
 
-# 🔐 LOGIN
+
 def login_view(request):
     if request.method == 'POST':
 
@@ -27,13 +27,13 @@ def login_view(request):
     return render(request, 'login.html')
 
 
-# 🚪 LOGOUT
+
 def logout_view(request):
     logout(request)
     return redirect('login')
 
 
-# 📊 DASHBOARD
+
 @login_required
 def dashboard(request):
 
@@ -51,16 +51,31 @@ def dashboard(request):
     if priority:
         cases = cases.filter(priority=priority)
 
+    date_submission = request.GET.get('date_submission')
+    if date_submission:
+        cases = cases.filter(date_submission=date_submission)
+
     activities = ActivityLog.objects.order_by('-created_at')[:5]
+
+    total_cases = Case.objects.count()
+    pending_cases = Case.objects.filter(status='pending').count()
+    ongoing_cases = Case.objects.filter(status='ongoing').count()
+    closed_cases = Case.objects.filter(status='closed').count()
+    high_priority_cases = Case.objects.filter(priority='high').count()
 
     return render(request, 'dashboard.html', {
         'cases': cases,
         'activities': activities,
+        'total_cases': total_cases,
+        'pending_cases': pending_cases,
+        'ongoing_cases': ongoing_cases,
+        'closed_cases': closed_cases,
+        'high_priority_cases': high_priority_cases,
         'request': request,
     })
 
 
-# ➕ CREATE CASE
+
 @login_required
 def create_case(request):
 
@@ -87,7 +102,7 @@ def create_case(request):
     })
 
 
-# ✏️ UPDATE CASE
+
 @login_required
 def update_case(request, id):
 
@@ -117,7 +132,7 @@ def update_case(request, id):
     })
 
 
-# ❌ DELETE CASE
+
 @login_required
 def delete_case(request, id):
 
@@ -158,4 +173,9 @@ def case_detail(request, id):
         'case': case,
         'request': request,
     })
+
+
+
+
+
 

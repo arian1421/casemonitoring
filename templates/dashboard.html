@@ -6,232 +6,59 @@
     <title>Legal Case Management - Dashboard</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <style>
-        :root {
-            --primary-color: #2563eb;
-            --secondary-color: #64748b;
-            --success-color: #10b981;
-            --warning-color: #f59e0b;
-            --danger-color: #ef4444;
-            --light-bg: #f8fafc;
-            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-        }
-
-        body {
-            background: linear-gradient(135deg, var(--light-bg) 0%, #e2e8f0 100%);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            min-height: 100vh;
-        }
-
-        .navbar {
-            background: linear-gradient(135deg, var(--primary-color) 0%, #1d4ed8 100%) !important;
-            box-shadow: var(--card-shadow);
-            border-bottom: 3px solid var(--success-color);
-        }
-
-        .navbar-brand {
-            font-weight: 700;
-            font-size: 1.5rem;
-            color: white !important;
-        }
-
-        .card {
-            border: none;
-            border-radius: 15px;
-            box-shadow: var(--card-shadow);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            overflow: hidden;
-        }
-
-        .card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-        }
-
-        .card-header {
-            background: linear-gradient(135deg, var(--primary-color) 0%, #1d4ed8 100%);
-            color: white;
-            border: none;
-            font-weight: 600;
-            padding: 1.5rem;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary-color) 0%, #1d4ed8 100%);
-            border: none;
-            border-radius: 10px;
-            font-weight: 600;
-            padding: 0.75rem 1.5rem;
-            transition: all 0.2s ease;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
-        }
-
-        .btn-success {
-            background: linear-gradient(135deg, var(--success-color) 0%, #059669 100%);
-            border: none;
-            border-radius: 10px;
-            font-weight: 600;
-            padding: 0.75rem 1.5rem;
-            transition: all 0.2s ease;
-        }
-
-        .btn-success:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
-        }
-
-        .btn-warning {
-            background: linear-gradient(135deg, var(--warning-color) 0%, #d97706 100%);
-            border: none;
-            border-radius: 10px;
-            font-weight: 600;
-            transition: all 0.2s ease;
-        }
-
-        .btn-danger {
-            background: linear-gradient(135deg, var(--danger-color) 0%, #dc2626 100%);
-            border: none;
-            border-radius: 10px;
-            font-weight: 600;
-            transition: all 0.2s ease;
-        }
-
-        .table {
-            border-radius: 10px;
-            overflow: hidden;
-        }
-
-        .table thead th {
-            background: linear-gradient(135deg, var(--secondary-color) 0%, #475569 100%);
-            color: white;
-            border: none;
-            font-weight: 600;
-            padding: 1rem;
-        }
-
-        .table tbody tr {
-            transition: background-color 0.2s ease;
-        }
-
-        .table tbody tr:hover {
-            background-color: rgba(37, 99, 235, 0.05);
-        }
-
-        .overdue-row {
-            background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%) !important;
-            border-left: 4px solid var(--danger-color);
-        }
-
-        .status-badge {
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-transform: uppercase;
-        }
-
-        .priority-high { color: var(--danger-color); }
-        .priority-medium { color: var(--warning-color); }
-        .priority-low { color: var(--success-color); }
-
-        .office-card {
-            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-            border-radius: 15px;
-            padding: 2rem;
-            text-align: center;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .office-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary-color), var(--success-color));
-        }
-
-        .office-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .office-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            opacity: 0.8;
-        }
-
-        .stats-card {
-            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-            border-radius: 15px;
-            padding: 1.5rem;
-            text-align: center;
-        }
-
-        .stats-number {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--primary-color);
-        }
-
-        .form-control {
-            border-radius: 10px;
-            border: 2px solid #e2e8f0;
-            padding: 0.75rem;
-            transition: border-color 0.2s ease;
-        }
-
-        .form-control:focus {
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-        }
-
-        .alert {
-            border-radius: 10px;
-            border: none;
-        }
-
-        .breadcrumb {
-            background: transparent;
-            padding: 0;
-        }
-
-        .page-title {
-            color: var(--primary-color);
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .page-subtitle {
-            color: var(--secondary-color);
-            font-size: 1.1rem;
-        }
-    </style>
 </head>
 
 <body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h5><i class="fas fa-bars me-2"></i>Menu</h5>
+        </div>
+        <ul class="sidebar-menu">
+            <li>
+                <a href="{% url 'dashboard' %}" class="active">
+                    <i class="fas fa-home"></i>
+                    <span>Admin Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="#departmentsMenu" 
+                data-bs-toggle="collapse" 
+                class="d-flex justifyy-cotent-between align-items-center">
+                <span><i class="fas fa-building"></i>Departments</span>
+                    <i class="fas fa-chevron-down ms-auto menu-toggle"></i>
+                </a>
+                <ul class="submenu collapse show" id="departmentsMenu">
+                    <li><a href="{% url 'office_cases' 'regional' %}"><i class="fas fa-map-marker-alt me-2"></i>Regional</a></li>
+                    <li><a href="{% url 'office_cases' 'hr' %}"><i class="fas fa-users me-2"></i>HR</a></li>
+                    <li><a href="{% url 'office_cases' 'planning' %}"><i class="fas fa-chart-line me-2"></i>Planning</a></li>
+                </ul>
+            </li>
+            <li>
+                <a href="#settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </li>
+            <li>
+                <a href="{% url 'logout' %}">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </li>
+        </ul>
+    </aside>
+
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark">
+    <nav class="navbar navbar-expand-lg navbar-dark main-content">
         <div class="container-fluid">
             <a class="navbar-brand" href="{% url 'dashboard' %}">
                 <i class="fas fa-gavel me-2"></i>Legal Case Management
             </a>
-            <div class="d-flex">
-                <a href="{% url 'logout' %}" class="btn btn-light">
-                    <i class="fas fa-sign-out-alt me-1"></i>Logout
-                </a>
-            </div>
         </div>
     </nav>
 
-    <div class="container-fluid mt-4">
+    <div class="main-content mt-4">
         <!-- Header Section -->
         <div class="row mb-4">
             <div class="col-12">
@@ -246,46 +73,96 @@
                 </div>
             </div>
         </div>
-
-        <!-- Office Cards -->
+        <!-- Dashboard Summary Cards -->
         <div class="row mb-4">
-            <div class="col-md-4 mb-3">
-                <div class="office-card h-100">
-                    <div class="office-icon text-primary">
-                        <i class="fas fa-map-marker-alt"></i>
+
+        <!-- Total Cases -->
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body d-flex align-items-center">
+                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3"
+                        style="width:60px; height:60px;">
+                        <i class="fas fa-folder-open fa-lg"></i>
                     </div>
-                    <h5 class="card-title mb-3">Regional Office</h5>
-                    <p class="text-muted mb-3">View and manage regional legal cases</p>
-                    <a href="{% url 'office_cases' 'regional' %}" class="btn btn-primary">
-                        <i class="fas fa-eye me-1"></i>View Cases
-                    </a>
-                </div>
-            </div>
-            <div class="col-md-4 mb-3">
-                <div class="office-card h-100">
-                    <div class="office-icon text-success">
-                        <i class="fas fa-users"></i>
+
+                    <div>
+                        <h6 class="text-muted mb-1">Total Cases</h6>
+                        <h3 class="fw-bold mb-0">{{ total_cases }}</h3>
                     </div>
-                    <h5 class="card-title mb-3">HR Department</h5>
-                    <p class="text-muted mb-3">Handle HR-related legal matters</p>
-                    <a href="{% url 'office_cases' 'hr' %}" class="btn btn-primary">
-                        <i class="fas fa-eye me-1"></i>View Cases
-                    </a>
-                </div>
-            </div>
-            <div class="col-md-4 mb-3">
-                <div class="office-card h-100">
-                    <div class="office-icon text-warning">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
-                    <h5 class="card-title mb-3">Planning Department</h5>
-                    <p class="text-muted mb-3">Manage planning and development cases</p>
-                    <a href="{% url 'office_cases' 'planning' %}" class="btn btn-primary">
-                        <i class="fas fa-eye me-1"></i>View Cases
-                    </a>
                 </div>
             </div>
         </div>
+
+        <!-- Pending Cases -->
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body d-flex align-items-center">
+                    <div class="bg-warning text-white rounded-circle d-flex align-items-center justify-content-center me-3"
+                        style="width:60px; height:60px;">
+                        <i class="fas fa-clock fa-lg"></i>
+                    </div>
+
+                    <div>
+                        <h6 class="text-muted mb-1">Pending Cases</h6>
+                        <h3 class="fw-bold mb-0">{{ pending_cases }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ongoing Cases -->
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body d-flex align-items-center">
+                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3"
+                        style="width:60px; height:60px;">
+                        <i class="fas fa-spinner fa-lg"></i>
+                    </div>
+
+                    <div>
+                        <h6 class="text-muted mb-1">Ongoing Cases</h6>
+                        <h3 class="fw-bold mb-0">{{ ongoing_cases }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Closed Cases -->
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body d-flex align-items-center">
+                    <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-3"
+                        style="width:60px; height:60px;">
+                        <i class="fas fa-check-circle fa-lg"></i>
+                    </div>
+
+                    <div>
+                        <h6 class="text-muted mb-1">Closed Cases</h6>
+                        <h3 class="fw-bold mb-0">{{ closed_cases }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- High Priority -->
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body d-flex align-items-center">
+                    <div class="bg-danger text-white rounded-circle d-flex align-items-center justify-content-center me-3"
+                        style="width:60px; height:60px;">
+                        <i class="fas fa-exclamation-triangle fa-lg"></i>
+                    </div>
+
+                    <div>
+                        <h6 class="text-muted mb-1">High Priority</h6>
+                        <h3 class="fw-bold mb-0">{{ high_priority_cases }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+</div>
+
 
         <!-- Cases Table -->
         <div class="row">
@@ -325,6 +202,18 @@
                                     <option value="low" {% if request.GET.priority == 'low' %}selected{% endif %}>Low</option>
                                 </select>
                             </div>
+                            <div class="col-md-3">
+                                <label class="form-label fw-semibold">
+                                    <i class="fas fa-exclamation-triangle me-1"></i>SUBMISSION QUARTER
+                                </label>
+                                <select name="date_submission" class="form-control">
+                                    <option value="">All Quarter</option>
+                                    <option value="1st Quarter" {% if request.GET.date_submission == '1st Quarter' %}selected{% endif %}>1st Quarter</option>
+                                    <option value="2nd Quarter" {% if request.GET.date_submission == '2nd Quarter' %}selected{% endif %}>2nd Quarter</option>
+                                    <option value="3rd Quarter" {% if request.GET.date_submission == '3rd Quarter' %}selected{% endif %}>3rd Quarter</option>
+                                    <option value="4th Quarter" {% if request.GET.date_submission == '4th Quarter' %}selected{% endif %}>4th Quarter</option>
+                                </select>
+                            </div>
                             <div class="col-md-3 d-flex align-items-end">
                                 <button class="btn btn-primary w-100">
                                     <i class="fas fa-filter me-1"></i>Apply Filters
@@ -342,6 +231,7 @@
                                         <th><i class="fas fa-calendar-alt me-1"></i>Deadline</th>
                                         <th><i class="fas fa-tasks me-1"></i>Status</th>
                                         <th><i class="fas fa-exclamation-triangle me-1"></i>Priority</th>
+                                        <th><i class="fas fa-calendar-alt me-1"></i>Submission Quarter</th>
                                         <th><i class="fas fa-cogs me-1"></i>Actions</th>
                                     </tr>
                                 </thead>
@@ -379,19 +269,38 @@
                                                 </span>
                                             </td>
                                             <td>
+                                                {{ case.get_date_submission_display }}
+                                            </td>
+
+                                            <td>
                                                 <div class="btn-group btn-group-sm">
-                                                    <a href="{% url 'update_case' case.id %}" class="btn btn-outline-warning" title="Edit">
+
+                                                    <a href="{% url 'case_detail' case.id %}" 
+                                                    class="btn btn-outline-primary btn-sm">
+                                                        <i class="fas fa-eye"></i>
+                                                    </a>
+
+                                                    <a href="{% url 'update_case' case.id %}" 
+                                                    class="btn btn-outline-warning btn-sm">
                                                         <i class="fas fa-edit"></i>
                                                     </a>
-                                                    <a href="{% url 'delete_case' case.id %}" class="btn btn-outline-danger" title="Delete"
-                                                       onclick="return confirm('Are you sure you want to delete this case?')">
-                                                        <i class="fas fa-trash"></i>
-                                                    </a>
+
+                                                    <form method="POST"
+                                                        action="{% url 'delete_case' case.id %}"
+                                                        style="display:inline;">
+                                                        {% csrf_token %}
+
+                                                        <button type="submit"
+                                                                class="btn btn-outline-danger btn-sm"
+                                                                onclick="return confirm('Are you sure you want to delete this case?')">
+
+                                                            <i class="fas fa-trash"></i>
+                                                        </button>
+                                                    </form>
                                                 </div>
                                             </td>
-                                        </tr>
                                         {% endfor %}
-                                    {% else %}
+                                    {% else %} 
                                         <tr>
                                             <td colspan="6" class="text-center py-5">
                                                 <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
@@ -410,5 +319,65 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const currentPath = window.location.pathname;
+        const currentUrl = window.location.href;
+
+        // Rotate arrow on collapse
+        document.querySelectorAll('.collapse').forEach(collapseEl => {
+
+            collapseEl.addEventListener('show.bs.collapse', function () {
+                const toggleIcon = document.querySelector(`[href="#${this.id}"] .toggle-icon`);
+                if (toggleIcon) {
+                    toggleIcon.style.transform = 'rotate(180deg)';
+                }
+            });
+
+            collapseEl.addEventListener('hide.bs.collapse', function () {
+                const toggleIcon = document.querySelector(`[href="#${this.id}"] .toggle-icon`);
+                if (toggleIcon) {
+                    toggleIcon.style.transform = 'rotate(0deg)';
+                }
+            });
+
+        });
+
+        document.querySelectorAll('.sidebar-menu a').forEach(link => {
+            const linkPath = new URL(link.href).pathname;
+
+            if (linkPath === currentPath) {
+                link.classList.add('active');
+                link.parentElement.classList.add('active');
+
+                // Expand parent submenu automatically
+                const submenu = link.closest('.submenu');
+                if (submenu) {
+                    new bootstrap.Collapse(submenu, {
+                        toggle: true
+                    });
+                }
+            }
+        });
+
+        document.querySelectorAll('.sidebar-menu a').forEach(link => {
+            const linkPath = new URL(link.href).pathname;
+
+            if (linkPath === currentPath) {
+                link.classList.add('active');
+                link.parentElement.classList.add('active');
+            }
+        });
+
+        document.querySelectorAll('.submenu a').forEach(link => {
+            const linkPath = new URL(link.href).pathname;
+            if (linkPath === currentPath) {
+                link.parentElement.classList.add('active');
+                const parentLink = link.closest('.submenu').previousElementSibling;
+                if (parentLink) {
+                    parentLink.classList.add('active');
+                }
+            }
+        });
+    </script>
 </body>
 </html>
