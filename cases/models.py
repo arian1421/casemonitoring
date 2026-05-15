@@ -1,5 +1,6 @@
-from django.db import models
+from django.db import models, transaction, IntegrityError
 from django.utils import timezone
+
 
 class Case(models.Model):
     STATUS_CHOICES = [
@@ -15,6 +16,7 @@ class Case(models.Model):
     ]
 
     OFFICE_CHOICES = [
+        ('all', 'ALL'),
         ('hr', 'HR'),
         ('regional', 'Regional'),
         ('planning', 'Planning'),
@@ -57,21 +59,56 @@ class Case(models.Model):
     def __str__(self):
         return self.case_no
 
+    @classmethod
     def _generate_case_no(self):
         year = timezone.localdate().year
-        prefix = str(year)
-        existing_numbers = Case.objects.filter(case_no__startswith=f"{prefix}-").values_list('case_no', flat=True)
-        max_sequence = 0
-        for case_no in existing_numbers:
-            parts = case_no.split('-', 1)
-            if len(parts) == 2 and parts[0] == prefix and parts[1].isdigit():
-                max_sequence = max(max_sequence, int(parts[1]))
-        return f"{prefix}-{max_sequence + 1:03d}"
+
+        existing_count = Case.objects.filter(
+            created_at__year=year,
+            office=self.office,
+            date_submission=self.date_submission
+        ).count()
+
+        next_seq = existing_count + 1
+
+        office_map = {
+            'hr': 'HR',
+            'planning': 'PL',
+            'regional': 'RG',
+        }
+
+        office_code = office_map.get(self.office, 'GEN')
+
+        return f"{office_code}-{year}-{next_seq:03d}"
+
+    @classmethod
+    def _next_seq_for(cls, *, date_submission):
+        year = timezone.localdate().year
+        prefix = f"{year}-"
+
+        # Lock rows for this year+quarter so parallel creates don't reuse the same seq.
+        # SQLite locking is coarse, but transaction still helps in single-process.
+        qs = cls.objects.select_for_update().filter(
+            case_no__startswith=prefix,
+            date_submission=date_submission,
+        )
+
+        # Extract the numeric suffix and compute next.
+        max_seq = 0
+        for cn in qs.values_list('case_no', flat=True):
+            try:
+                seq = int(cn.split('-')[1])
+                max_seq = max(max_seq, seq)
+            except (IndexError, ValueError):
+                continue
+
+        return max_seq + 1
 
     def save(self, *args, **kwargs):
         if not self.case_no:
             self.case_no = self._generate_case_no()
         return super().save(*args, **kwargs)
+
 
     @property
     def is_overdue(self):

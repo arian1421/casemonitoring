@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>User Profile - Legal Case Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --sidebar-bg: #0e8aa1;
+            --sidebar-accent: #0895bb;
+            --sidebar-text: #ffffff;
+            --panel-bg: #ffffff;
+            --panel-border: rgba(14, 138, 161, 0.16);
+            --blue-light: #eaf8ff;
+            --blue-dark: #0e8aa1;
+            --orange: #f7b500;
+            --orange-soft: #fff4d6;
+            --card-radius: 28px;
+            --shadow: 0 24px 45px rgba(14, 138, 161, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #d9eff9;
+            color: #1f333f;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 240px;
+            background: linear-gradient(180deg, var(--sidebar-bg) 0%, #087c99 100%);
+            padding: 32px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            overflow-y: auto;
+        }
+
+        .sidebar-profile {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 18px;
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .sidebar-profile:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .sidebar-profile .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            background: rgba(255,255,255,0.25);
+            font-size: 16px;
+        }
+
+        .sidebar-profile strong {
+            color: #fff;
+            display: block;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 14px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: #fff;
+            transition: background 0.2s ease;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: rgba(255,255,255,0.16);
+        }
+
+        .sidebar-link i {
+            width: 24px;
+            text-align: center;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255,255,255,0.16);
+        }
+
+        .sidebar-footer a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .main-area {
+            margin-left: 260px;
+            padding: 32px;
+        }
+
+        .profile-card {
+            background: var(--panel-bg);
+            border-radius: var(--card-radius);
+            padding: 32px;
+            box-shadow: var(--shadow);
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 24px;
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--panel-border);
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--blue-dark) 0%, var(--sidebar-accent) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+            flex-shrink: 0;
+        }
+
+        .profile-info h2 {
+            margin: 0 0 8px 0;
+            color: #1f333f;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .profile-info p {
+            margin: 4px 0;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .info-section {
+            margin-bottom: 32px;
+        }
+
+        .info-section h4 {
+            color: var(--blue-dark);
+            margin-bottom: 16px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--panel-border);
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .info-value {
+            color: #1f333f;
+            font-size: 14px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-active {
+            background: #e7f7ee;
+            color: #117a41;
+        }
+
+        .badge-inactive {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        .badge-admin {
+            background: #ffe7e7;
+            color: #bc1d1d;
+        }
+
+        .badge-user {
+            background: #e6f3ff;
+            color: #1757b8;
+        }
+
+        .action-buttons {
+            margin-top: 32px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 16px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-edit {
+            background-color: var(--blue-dark);
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background-color: #087c99;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(14, 138, 161, 0.2);
+            text-decoration: none;
+            color: white;
+        }
+
+        .btn-back {
+            background-color: #e9ecef;
+            color: #333;
+        }
+
+        .btn-back:hover {
+            background-color: #dee2e6;
+            transform: translateY(-2px);
+            text-decoration: none;
+            color: #333;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main-area {
+                margin-left: 0;
+                padding: 16px;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <aside class="sidebar">
+        <a href="{% url 'user_profile' %}" class="sidebar-profile" style="text-decoration: none; color: inherit; cursor: pointer;">
+            <div class="avatar"><i class="fas fa-user"></i></div>
+            <div>
+                <strong>{% if user.is_superuser %}Admin{% else %}User{% endif %}</strong>
+                <small style="display: block; font-size: 0.75rem; color: rgba(255,255,255,0.8); margin-top: 2px;">{{ user.username }}</small>
+            </div>
+        </a>
+
+        <div class="sidebar-nav">
+            <a href="{% url 'dashboard' %}" class="sidebar-link"><i class="fas fa-home"></i>HOME</a>
+        </div>
+
+        <div class="sidebar-nav">
+            <a href="{% url 'department_dashboard' %}" class="sidebar-link"><i class="fas fa-map-marker-alt"></i>DEPARTMENT</a>
+        </div>
+
+        <div class="sidebar-nav">
+            <a href="{% url 'closed_cases_dashboard' %}" class="sidebar-link"><i class="fas fa-lock"></i>CASES CLOSED</a>
+        </div>
+
+        {% if request.user.is_superuser %}
+        <div class="sidebar-nav">
+            <a href="{% url 'deleted_cases' %}" class="sidebar-link"><i class="fas fa-trash"></i>DELETED</a>
+        </div>
+
+        <div class="sidebar-nav">
+            <a href="{% url 'pending_registrations' %}" class="sidebar-link" style="display: flex; align-items: center; gap: 8px;"><i class="fas fa-user-check"></i>User Approval{% if pending_registrations_count > 0 %}<span class="badge bg-danger">{{ pending_registrations_count }}</span>{% endif %}</a>
+        </div>
+        {% endif %}
+
+        <div class="sidebar-footer">
+            <a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i>Log Out</a>
+        </div>
+    </aside>
+
+    <div class="main-area">
+        <div class="profile-card">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="profile-info">
+                    <h2>{{ user.get_full_name|default:user.username }}</h2>
+                    <p><strong>@{{ user.username }}</strong></p>
+                    <p>Member since <strong>{{ user.date_joined|date:"F d, Y" }}</strong></p>
+                </div>
+            </div>
+
+            <!-- Personal Information -->
+            <div class="info-section">
+                <h4>Personal Information</h4>
+                <div class="info-row">
+                    <span class="info-label">First Name</span>
+                    <span class="info-value">{{ user.first_name|default:"Not provided" }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Last Name</span>
+                    <span class="info-value">{{ user.last_name|default:"Not provided" }}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Email Address</span>
+                    <span class="info-value">{{ user.email|default:"Not provided" }}</span>
+                </div>
+            </div>
+
+            <!-- Account Information -->
+            <div class="info-section">
+                <h4>Account Information</h4>
+                <div class="info-row">
+                    <span class="info-label">Account Status</span>
+                    <span class="info-value">
+                        {% if user.is_active %}
+                            <span class="badge badge-active">● Active</span>
+                        {% else %}
+                            <span class="badge badge-inactive">● Inactive</span>
+                        {% endif %}
+                    </span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Account Type</span>
+                    <span class="info-value">
+                        {% if user.is_superuser %}
+                            <span class="badge badge-admin">Administrator</span>
+                        {% else %}
+                            <span class="badge badge-user">User</span>
+                        {% endif %}
+                    </span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Last Login</span>
+                    <span class="info-value">{{ user.last_login|default:"Never logged in" }}</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <a href="{% url 'edit_user_profile' %}" class="btn btn-edit">
+                    <i class="fas fa-edit"></i>Edit Profile
+                </a>
+                <a href="{% url 'dashboard' %}" class="btn btn-back">
+                    <i class="fas fa-arrow-left"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

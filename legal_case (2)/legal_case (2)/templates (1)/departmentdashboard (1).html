@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Legal Case Management - Department Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --sidebar-bg: #0e8aa1;
+            --sidebar-accent: #0895bb;
+            --sidebar-text: #ffffff;
+            --panel-bg: #ffffff;
+            --panel-border: rgba(14, 138, 161, 0.16);
+            --blue-light: #eaf8ff;
+            --blue-dark: #0e8aa1;
+            --orange: #f7b500;
+            --orange-soft: #fff4d6;
+            --card-radius: 28px;
+            --shadow: 0 24px 45px rgba(14, 138, 161, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #d9eff9;
+            color: #1f333f;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 240px;
+            background: linear-gradient(180deg, var(--sidebar-bg) 0%, #087c99 100%);
+            padding: 32px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .sidebar-profile {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 18px;
+        }
+
+        .sidebar-profile .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            background: rgba(255,255,255,0.25);
+            font-size: 16px;
+        }
+
+        .sidebar-profile strong,
+        .sidebar-profile small {
+            color: #fff;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-label {
+            color: rgba(255,255,255,0.75);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            margin-bottom: 12px;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 14px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: #fff;
+            transition: background 0.2s ease;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: rgba(255,255,255,0.16);
+        }
+
+        .sidebar-link i {
+            width: 24px;
+            text-align: center;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255,255,255,0.16);
+        }
+
+        .sidebar-footer a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .main-area {
+            margin-left: 260px;
+            padding: 32px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 26px;
+        }
+
+        .topbar-title h1 {
+            margin: 0;
+            font-size: 2.05rem;
+            letter-spacing: -0.03em;
+        }
+
+        .dept-cards {
+            background: linear-gradient(135deg, #00a3b3 0%, #0e8aa1 100%);
+            padding: 30px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .dept-card {
+            background-color: #e8fbe8;
+            min-width: 200px;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .dept-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .dept-card-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .dept-card h4 {
+            margin: 10px 0 8px;
+            font-size: 16px;
+            color: #0e8aa1;
+        }
+
+        .dept-card p {
+            font-size: 12px;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .dept-card button {
+            background-color: #00a3b3;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .dept-card button:hover {
+            background-color: #0e8aa1;
+        }
+
+        .add-btn {
+            display: block;
+            margin: 20px auto;
+            background-color: #00a3b3;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .add-btn:hover {
+            background-color: #0e8aa1;
+        }
+
+        @media (max-width: 1199px) {
+            .sidebar { position: relative; width: 100%; height: auto; }
+            .main-area { margin-left: 0; padding: 22px; }
+            .topbar { flex-direction: column; align-items: stretch; }
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-profile">
+            <div class="avatar"><i class="fas fa-user"></i></div>
+            <div>
+                <strong>Admin</strong>
+            </div>
+        </div>
+
+        <div class="sidebar-nav">
+            <a href="{% url 'dashboard' %}" class="sidebar-link"><i class="fas fa-home"></i>Dashboard</a>
+        </div>
+
+        <div class="sidebar-nav">
+            <a href="{% url 'department_dashboard' %}" class="sidebar-link active"><i class="fas fa-map-marker-alt"></i>Department</a>
+        </div>
+
+        <div class="sidebar-footer">
+            <a href="#"><i class="fas fa-cog"></i>Setting</a>
+            <a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i>Log Out</a>
+        </div>
+    </aside>
+
+    <main class="main-area">
+        <div class="topbar">
+            <div>
+                <h1>Department Dashboard</h1>
+            </div>
+        </div>
+
+        <div class="dept-cards">
+            <div class="dept-card" onclick="goToDept('regional')">
+                <div class="dept-card-icon">📍</div>
+                <h4>REGIONAL OFFICE</h4>
+                <p>View and manage regional legal cases</p>
+                <button>View Cases</button>
+            </div>
+            <div class="dept-card" onclick="goToDept('hr')">
+                <div class="dept-card-icon">👥</div>
+                <h4>HR DEPARTMENT</h4>
+                <p>Handle HR related legal matters</p>
+                <button>View Cases</button>
+            </div>
+            <div class="dept-card" onclick="goToDept('planning')">
+                <div class="dept-card-icon">📋</div>
+                <h4>PLANNING DEPARTMENT</h4>
+                <p>Manage planning and development cases</p>
+                <button>View Cases</button>
+            </div>
+            <div class="dept-card dept-card-all" onclick="goToDept('all')">
+                <div class="dept-card-icon">🌐</div>
+                <h4>ALL OFFICES</h4>
+                <p>View legal cases from all departments.</p>
+                <button>View All</button>
+            </div>
+        </div>
+
+        <button class="add-btn" onclick="addNewCase()">+ ADD NEW CASE</button>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function goToDept(dept) {
+            const deptMap = {
+                'regional': 'regional',
+                'hr': 'hr',
+                'planning': 'planning',
+                'all': 'all'
+            };
+            window.location.href = "/office/" + deptMap[dept] + "/";
+        }
+
+        function addNewCase() {
+            window.location.href = "{% url 'create_case' %}";
+        }
+    </script>
+</body>
+</html>

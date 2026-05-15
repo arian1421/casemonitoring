@@ -83,6 +83,36 @@ def create_case(request):
         case_form = CaseForm(request.POST)
 
         if case_form.is_valid():
+            # If the user selects ALL, create copies for each real office.
+            selected_office = case_form.cleaned_data.get('office')
+
+            if selected_office == 'all':
+                offices_to_create = ['hr', 'planning', 'regional']
+                created_cases = []
+
+                for office_code in offices_to_create:
+
+                    # Create a fresh instance per office (so case_no increments correctly).
+                    base = case_form.save(commit=False)
+
+                    base.pk = None
+                    base.office = office_code
+                    # Ensure Case.save() always regenerates a fresh unique case_no.
+                    base.case_no = None
+                    base.save()
+
+                    created_cases.append(base)
+
+                    ActivityLog.objects.create(
+                        action=f"Case Created for {office_code.upper()}",
+                        case=base,
+                    )
+
+
+                messages.success(request, 'Case created successfully for HR, Planning, and Regional offices.')
+                return redirect('dashboard')
+
+            # Default behavior: create a single case.
             case = case_form.save()
 
             ActivityLog.objects.create(
@@ -100,6 +130,7 @@ def create_case(request):
         'case_form': case_form,
         'request': request,
     })
+
 
 
 

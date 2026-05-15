@@ -1,0 +1,294 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Closed Cases - Legal Case Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --sidebar-bg: #0e8aa1;
+            --sidebar-accent: #0895bb;
+            --sidebar-text: #ffffff;
+            --panel-bg: #ffffff;
+            --panel-border: rgba(14, 138, 161, 0.16);
+            --blue-light: #eaf8ff;
+            --blue-dark: #0e8aa1;
+            --orange: #f7b500;
+            --orange-soft: #fff4d6;
+            --card-radius: 28px;
+            --shadow: 0 24px 45px rgba(14, 138, 161, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #d9eff9;
+            color: #1f333f;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 240px;
+            background: linear-gradient(180deg, var(--sidebar-bg) 0%, #087c99 100%);
+            padding: 32px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .sidebar-profile {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 18px;
+        }
+
+        .sidebar-profile .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            background: rgba(255,255,255,0.25);
+            font-size: 16px;
+        }
+
+        .sidebar-profile strong {
+            color: #fff;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 14px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: #fff;
+            transition: background 0.2s ease;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: rgba(255,255,255,0.16);
+        }
+
+        .sidebar-link i {
+            width: 24px;
+            text-align: center;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255,255,255,0.16);
+        }
+
+        .sidebar-footer a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .main-area {
+            margin-left: 260px;
+            padding: 32px;
+        }
+
+        .page-title {
+            font-size: 2.05rem;
+            font-weight: 700;
+            margin-bottom: 28px;
+            letter-spacing: -0.03em;
+        }
+
+        .dept-cards {
+            background: linear-gradient(135deg, #00a3b3 0%, #0e8aa1 100%);
+            padding: 30px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+            box-shadow: 0 8px 20px rgba(14, 138, 161, 0.2);
+        }
+
+        .dept-card {
+            background-color: #fffacd;
+            min-width: 200px;
+            padding: 25px 20px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            flex: 1;
+            max-width: 250px;
+        }
+
+        .dept-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .dept-card-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+            color: #0e8aa1;
+        }
+
+        .dept-card h4 {
+            margin: 10px 0 8px;
+            font-size: 18px;
+            font-weight: 700;
+            color: #0e8aa1;
+        }
+
+        .dept-card p {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 12px;
+            min-height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+        }
+
+        .dept-card p strong {
+            color: #f7b500;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .dept-card a {
+            display: inline-block;
+            background-color: #00a3b3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .dept-card a:hover {
+            background-color: #0e8aa1;
+            transform: translateY(-2px);
+        }
+
+        .no-cases-message {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { position: relative; width: 100%; height: auto; }
+            .main-area { margin-left: 0; padding: 16px; }
+            .page-title { font-size: 1.5rem; }
+            .dept-cards { flex-direction: column; }
+            .dept-card { max-width: 100%; }
+        }
+    </style>
+</head>
+
+<body>
+    <aside class="sidebar">
+        <a href="{% url 'user_profile' %}" class="sidebar-profile" style="text-decoration: none; color: inherit; cursor: pointer;">
+            <div class="avatar"><i class="fas fa-user"></i></div>
+            <div>
+                <strong>{% if user.is_superuser %}Admin{% else %}User{% endif %}</strong>
+                <small style="display: block; font-size: 0.75rem; color: rgba(255,255,255,0.8); margin-top: 2px;">{{ user.username }}</small>
+            </div>
+        </a>
+
+        <div class="sidebar-nav">
+            <a href="{% url 'dashboard' %}" class="sidebar-link"><i class="fas fa-home"></i>HOME</a>
+        </div>
+
+        <div class="sidebar-nav">
+            <a href="{% url 'department_dashboard' %}" class="sidebar-link"><i class="fas fa-map-marker-alt"></i>DEPARTMENT</a>
+        </div>
+
+        <div class="sidebar-nav">
+            <a href="{% url 'closed_cases_dashboard' %}" class="sidebar-link active"><i class="fas fa-lock"></i>CASES CLOSED</a>
+        </div>
+
+        {% if request.user.is_superuser %}
+        <div class="sidebar-nav">
+            <a href="{% url 'deleted_cases' %}" class="sidebar-link"><i class="fas fa-trash"></i>DELETED</a>
+        </div>
+        {% endif %}
+
+        <div class="sidebar-footer">
+            {% if request.user.is_superuser %}
+            <a href="{% url 'pending_registrations' %}" style="display: flex; align-items: center; gap: 8px;"><i class="fas fa-user-check"></i>User Approval{% if pending_registrations_count > 0 %}<span class="badge bg-danger">{{ pending_registrations_count }}</span>{% endif %}</a>
+            {% endif %}
+            <a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i>Log Out</a>
+        </div>
+    </aside>
+
+    <main class="main-area">
+        <h1 class="page-title">CASES CLOSED</h1>
+
+        <div class="dept-cards">
+            <!-- Regional Office Card -->
+            <div class="dept-card">
+                <div class="dept-card-icon">📍</div>
+                <h4>REGIONAL OFFICE</h4>
+                <p>Closed Cases: <strong>{{ closed_by_dept.regional.count }}</strong></p>
+                <a href="{% url 'office_cases' 'regional' %}?status=closed"><i class="fas fa-eye"></i> View Cases</a>
+            </div>
+
+            <!-- HR Department Card -->
+            <div class="dept-card">
+                <div class="dept-card-icon">👥</div>
+                <h4>HR DEPARTMENT</h4>
+                <p>Closed Cases: <strong>{{ closed_by_dept.hr.count }}</strong></p>
+                <a href="{% url 'office_cases' 'hr' %}?status=closed"><i class="fas fa-eye"></i> View Cases</a>
+            </div>
+
+            <!-- Planning Department Card -->
+            <div class="dept-card">
+                <div class="dept-card-icon">📋</div>
+                <h4>PLANNING DEPARTMENT</h4>
+                <p>Closed Cases: <strong>{{ closed_by_dept.planning.count }}</strong></p>
+                <a href="{% url 'office_cases' 'planning' %}?status=closed"><i class="fas fa-eye"></i> View Cases</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

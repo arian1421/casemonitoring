@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Legal Case Management - Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0e8aa1 0%, #087c99 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .auth-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(14, 138, 161, 0.3);
+        }
+
+        .auth-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 600px;
+        }
+
+        .auth-left {
+            background: linear-gradient(135deg, #0e8aa1 0%, #087c99 100%);
+            padding: 60px 40px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .auth-left i {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .auth-left h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .auth-left p {
+            font-size: 14px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .auth-right {
+            padding: 60px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .auth-tab {
+            padding: 12px 0;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            color: #999;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+        }
+
+        .auth-tab.active {
+            color: #0e8aa1;
+            border-bottom-color: #0e8aa1;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid #ddd;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #0e8aa1;
+            box-shadow: 0 0 0 4px rgba(14, 138, 161, 0.1);
+            background: #f8fbfc;
+        }
+
+        .form-group input.password-mismatch {
+            border-color: #e74c3c;
+            background: #fff5f5;
+        }
+
+        .form-group input.password-mismatch:focus {
+            border-color: #e74c3c;
+            box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.1);
+            background: #fff5f5;
+        }
+
+        .form-group input.password-match {
+            border-color: #2f9e4a;
+        }
+
+        .form-group input.password-match:focus {
+            border-color: #2f9e4a;
+            box-shadow: 0 0 0 4px rgba(47, 158, 74, 0.1);
+        }
+
+        .form-group select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%230e8aa1' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 36px;
+        }
+
+        .alert {
+            border-radius: 10px;
+            border: none;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .alert-danger {
+            background: #ffe7e7;
+            color: #bc1d1d;
+        }
+
+        .alert-success {
+            background: #e7f7ee;
+            color: #117a41;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px 16px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-login {
+            background: linear-gradient(90deg, #0e8aa1 0%, #0d7a8f 100%);
+            color: white;
+            box-shadow: 0 8px 20px rgba(14, 138, 161, 0.24);
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(14, 138, 161, 0.32);
+            color: white;
+        }
+
+        .btn-register {
+            background: linear-gradient(90deg, #f7b500 0%, #f7ab00 100%);
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(247, 181, 0, 0.24);
+        }
+
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(247, 181, 0, 0.32);
+            color: #fff;
+        }
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .form-help {
+            font-size: 13px;
+            color: #999;
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        .form-help a {
+            color: #0e8aa1;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .form-help a:hover {
+            text-decoration: underline;
+        }
+
+        .password-error {
+            display: none;
+            color: #bc1d1d;
+            font-size: 12px;
+            margin-top: 6px;
+            padding: 6px 8px;
+            background: #ffe7e7;
+            border-radius: 6px;
+        }
+
+        .password-error.show {
+            display: block;
+            animation: slideDown 0.2s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .auth-wrapper {
+                grid-template-columns: 1fr;
+                min-height: auto;
+            }
+
+            .auth-left {
+                display: none;
+            }
+
+            .auth-right {
+                padding: 40px 24px;
+            }
+
+            .auth-tabs {
+                gap: 5px;
+            }
+
+            .auth-tab {
+                font-size: 13px;
+                padding: 10px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-wrapper">
+                <!-- Left Section -->
+                <div class="auth-left">
+                    <i class="fas fa-gavel"></i>
+                    <h2>Legal Case Management</h2>
+                    <p>Secure and efficient case management system for legal professionals</p>
+                </div>
+
+                <!-- Right Section -->
+                <div class="auth-right">
+                    <!-- Tabs -->
+                    <div class="auth-tabs">
+                        <button class="auth-tab active" onclick="switchTab('login')">Login</button>
+                        <button class="auth-tab" onclick="switchTab('register')">Create Account</button>
+                    </div>
+
+                    <!-- Messages -->
+                    {% if error %}
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-circle me-2"></i>{{ error }}
+                        </div>
+                    {% endif %}
+                    {% if register_error %}
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-circle me-2"></i>{{ register_error }}
+                        </div>
+                    {% endif %}
+                    {% if success %}
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle me-2"></i>{{ success }}
+                        </div>
+                    {% endif %}
+
+                    <!-- Login Form -->
+                    <form method="POST" action="{% url 'login' %}" class="auth-form active" id="login-form">
+                        {% csrf_token %}
+
+                        <div class="form-group">
+                            <label for="login-username">Username</label>
+                            <input type="text" id="login-username" name="username" placeholder="Enter your username" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" name="password" placeholder="Enter your password" required>
+                        </div>
+
+                        <button type="submit" class="btn-submit btn-login">
+                            <i class="fas fa-sign-in-alt me-2"></i>Login
+                        </button>
+
+                        <div class="form-help">
+                            Don't have an account? <a href="#" onclick="switchTab('register'); return false;">Create one</a>
+                        </div>
+                    </form>
+
+                    <!-- Register Form -->
+                    <form method="POST" action="{% url 'register' %}" class="auth-form" id="register-form">
+                        {% csrf_token %}
+
+                        <div class="form-group">
+                            <label for="register-name">Full Name</label>
+                            <input type="text" id="register-name" name="name" placeholder="Enter your full name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="register-username">Username</label>
+                            <input type="text" id="register-username" name="username" placeholder="Choose a username" required minlength="3" maxlength="150">
+                            <small style="color: #8192a0; font-size: 12px; margin-top: 4px; display: block;">Username must be 3-150 characters and unique</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="register-email">Email Address</label>
+                            <input type="email" id="register-email" name="email" placeholder="Enter your email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="register-role">Role</label>
+                            <select id="register-role" name="role" required>
+                                <option value="">Select a role</option>
+                                <option value="admin">Admin</option>
+                                <option value="user">User</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="register-password">Password</label>
+                            <input type="password" id="register-password" name="password" placeholder="Create a strong password" required onchange="validatePasswords()">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="register-confirm-password">Confirm Password</label>
+                            <input type="password" id="register-confirm-password" name="confirm_password" placeholder="Confirm your password" required onchange="validatePasswords()" oninput="validatePasswords()">
+                            <div class="password-error" id="password-error">
+                                <i class="fas fa-exclamation-circle me-1"></i>Passwords do not match
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-submit btn-register" id="register-submit">
+                            <i class="fas fa-user-plus me-2"></i>Create Account
+                        </button>
+
+                        <div class="form-help">
+                            Already have an account? <a href="#" onclick="switchTab('login'); return false;">Login here</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tab) {
+            // Hide all forms
+            document.querySelectorAll('.auth-form').forEach(form => {
+                form.classList.remove('active');
+            });
+
+            // Remove active class from all tabs
+            document.querySelectorAll('.auth-tab').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected form
+            document.getElementById(tab + '-form').classList.add('active');
+
+            // Mark tab as active
+            event.target.classList.add('active');
+        }
+
+        function validatePasswords() {
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-confirm-password').value;
+            const confirmInput = document.getElementById('register-confirm-password');
+            const errorElement = document.getElementById('password-error');
+            const submitButton = document.getElementById('register-submit');
+
+            if (confirmPassword === '') {
+                // If confirm password is empty, just hide the error
+                errorElement.classList.remove('show');
+                confirmInput.classList.remove('password-mismatch', 'password-match');
+                submitButton.disabled = false;
+                return;
+            }
+
+            if (password === confirmPassword) {
+                errorElement.classList.remove('show');
+                confirmInput.classList.remove('password-mismatch');
+                confirmInput.classList.add('password-match');
+                submitButton.disabled = false;
+            } else {
+                errorElement.classList.add('show');
+                confirmInput.classList.remove('password-match');
+                confirmInput.classList.add('password-mismatch');
+                submitButton.disabled = true;
+            }
+        }
+    </script>
+</body>
+</html>
